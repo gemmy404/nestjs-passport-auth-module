@@ -1,4 +1,4 @@
-import {Module} from '@nestjs/common';
+import {Module, ValidationPipe} from '@nestjs/common';
 import {ConfigModule, ConfigService} from "@nestjs/config";
 import {MongooseModule} from "@nestjs/mongoose";
 import {UsersModule} from './users/users.module';
@@ -15,7 +15,16 @@ import {UsersModule} from './users/users.module';
         UsersModule,
     ],
     controllers: [],
-    providers: [],
+    providers: [
+        {
+            provide: 'APP_PIPE',
+            useValue: new ValidationPipe({
+                whitelist: true,
+                forbidNonWhitelisted: true,
+                transform: true,
+            }),
+        },
+    ],
 })
 export class AppModule {
 }
